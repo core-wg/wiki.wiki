@@ -15,3 +15,5 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 * Can I send query parameters in binary form?
 
 * Do I have to send a Uri-Host option?
+
+* Can I send incremental updates over observation?
