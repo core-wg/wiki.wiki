@@ -9,3 +9,9 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   * 4.04 Not Found with link-format payload: Should only be used if the link the application followed to this resource was erroneous (but the server still has a good idea of how to help the client). Careful: The error response represents an [anonymous resource](https://tools.ietf.org/html/rfc8288#section-3.2), so relative references can not be used in the payload.
 
   In any case, it is up to the application to decide whether the it trusts the origin server enough to follow the redirection, and whether the target server can provide suitable credentials for the operation.
+
+* Diagnostic payloads are human readable error messages. Isn't that wasting resources in constrained environments?
+
+* Can I send query parameters in binary form?
+
+* Do I have to send a Uri-Host option?
