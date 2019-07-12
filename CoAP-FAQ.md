@@ -10,10 +10,50 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
   In any case, it is up to the application to decide whether the it trusts the origin server enough to follow the redirection, and whether the target server can provide suitable credentials for the operation.
 
-* Diagnostic payloads are human readable error messages. Isn't that wasting resources in constrained environments?
+* Q: Diagnostic payloads are human readable error messages. Isn't that wasting resources in constrained environments?
 
-* Can I send query parameters in binary form?
+  A: They are large but not mandatory;
+  per RFC7252 they [SHOULD](https://tools.ietf.org/html/rfc7252#section-5.5.2) be empty if there is no further information than already indicated in the status code
+  (ie. no `Code: 4.04, Payload: "Not Found"`)
 
-* Do I have to send a Uri-Host option?
+  Where short application specific errors are necessary, applications can define a media type
+  that maps numeric codes to messages;
+  for example, the type `application/vnd.my-database-access+cbor`
+  (registerable as a content format in the 10000-64999 range)
+  can be described for the application
+  to have `1` mean "Query complexity exceeded", `2` to mean "Query for nonexistant column" and so on.
 
-* Can I send incremental updates over observation?
+  With the work-in-progress [CoRAL](https://tools.ietf.org/html/draft-hartke-t2trg-coral-09) format, 
+  specifying a suitable content type is even easier,
+  as it only needs an application-specific dictionary.
+  In an `application/coral+cbor;dictionary="http://example.com/dbaccess/dict"` content type,
+  an error message can contain a statement like
+  "The cause of this error is described by the 'Query complexity exceeded' section of the application documentation"
+  encoded in a four-byte payload
+  which is still usable by non-application-specific tools.
+
+* Q: Can I send query parameters in binary form?
+
+  A: There is currently not any option that are equivalent to `Uri-Query: time=256` and contains the number 256 in a binary form.
+  (Such an option could be established that becomes a pressing issue).
+
+  For the common case of GET requests,
+  using FETCH with a CBOR payload is a viable alternative.
+
+* Q: Do I have to send a Uri-Host option?
+
+  A1: Sending the Uri-Host option is only necessary when talking to a forward proxy (unless Proxy-Uri is used),
+  or when name-based virtual hosting happens on the server.
+
+  A2: Not sending a Uri-Host option sets the host part of the URI to the server's IP address,
+  changing the request URI.
+  There is no specified mechanism that allows the server to claim that the IP-only version of its URIs
+  are aliases of the named version,
+  so the client can not obtain a license to elide the Uri-Host option in an application-independent way.
+
+* Q: Can I send incremental updates over observation?
+
+  A: Not directly.
+  One of the reasons for this is that a proxy may serve non-observe requests for the resource from cached observation entries.
+
+  Mechanisms to achieve the goal (eg. by observing a change log of the resource) [are being discussed on the mailing list](https://mailarchive.ietf.org/arch/msg/core/0omb9m51sE_ae9guuKKR0bxNL7s).
