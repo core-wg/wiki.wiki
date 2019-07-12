@@ -8,7 +8,7 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   * 2.05 Content response with an application-specific media type: If the application's format already caters for deferring to an actual source.
   * 4.04 Not Found with link-format payload: Should only be used if the link the application followed to this resource was erroneous (but the server still has a good idea of how to help the client). Careful: The error response represents an [anonymous resource](https://tools.ietf.org/html/rfc8288#section-3.2), so relative references can not be used in the payload.
 
-  In any case, it is up to the application to decide whether the it trusts the origin server enough to follow the redirection, and whether the target server can provide suitable credentials for the operation.
+  In any case, it is up to the application to decide whether it trusts the origin server enough to follow the redirection, and whether the target server can provide suitable credentials for the operation.
 
 * Q: Diagnostic payloads are human readable error messages. Isn't that wasting resources in constrained environments?
 
