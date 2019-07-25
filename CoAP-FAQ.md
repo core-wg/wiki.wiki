@@ -57,3 +57,20 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   One of the reasons for this is that a proxy may serve non-observe requests for the resource from cached observation entries.
 
   Mechanisms to achieve the goal (eg. by observing a change log of the resource) [are being discussed on the mailing list](https://mailarchive.ietf.org/arch/msg/core/0omb9m51sE_ae9guuKKR0bxNL7s).
+
+* Q: My application does not process the responses, even though I see them arrive in a network sniffer. Why is that?
+
+  <!-- eg. https://github.com/automote/ESP-CoAP/issues/17, https://stackoverflow.com/questions/45243912/coap-image-access -->
+
+  A: One typical cause of such errors are servers that send responses from a different IP address and/or port than the request was received on;
+  such behavior happens because it is hard to do right with some network stacks, and often goes unnoticed because other client libraries are overly lenient about accepted source addresses.
+
+  As a user, you can verify that this is the case by comparing IP address, port and token of the request and apparent response;
+  all of them [must be the same](https://tools.ietf.org/html/rfc7252#section-5.3.2).
+
+  As a server author, [the CoAP Lightweight Implementation Guidance draft](https://tools.ietf.org/html/draft-ietf-lwig-coap-06#section-5.1.1)
+  provides useful pointers on responding from the right address.
+
+* Q: My CoAP server is running inside a firewalled network. How can I still reach it?
+
+  <!-- eg. https://stackoverflow.com/questions/37244579/remote-resource-discovery-using-coap -->
