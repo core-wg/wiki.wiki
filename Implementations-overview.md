@@ -61,6 +61,26 @@ Properties that implementations can have (some of them, in tabular form, could h
   * Provides client-side assembly of Block2 messages
   * Provides client-side assembly of multicast requests
   * Allows applications to bypass assembly / dissection to implement random access (server-side, client-side)
+* [RFC8613 (OSCORE)](https://tools.ietf.org/html/rfc8613)
+  * Implements special handling for OSCORE messages when acting as a proxy ([Section 10](https://tools.ietf.org/html/rfc8613#section-10))
+  * Can protect and unprotect OSCORE messages
+  * Supported HKDF algorithms
+  * Supported AEAD algorithms
+  * Supported receive windows
+  * Can derive keys and IVs from master credentials
+  * Supports Class-I options
+  * Splits up or reassembles Proxy-URI options
+  * Supports inner-blockwise
+  * Assists applications in picking a suitable Request-Tag (if inner-blockwise is not fully supported)
+  * Supports observation
+  * Supports protected signaling messages
+  * Supports using a KID context for namespacing Sender/Recipient IDs
+    * Assists the application in sending a KID context on demand
+  * Supports OSCORE over HTTP
+  * Supports persisting the sender sequence number only periodically ([Appendix B.1.1](https://tools.ietf.org/html/rfc8613#appendix-B.1.1))
+  * Supports recovering a lost replay window ([Appendix B.1.2](https://tools.ietf.org/html/rfc8613#appendix-B.1.2))
+  * Supports other devices in recovering their lost replay window by answering to Echo requests ([Appendix B.1.2](https://tools.ietf.org/html/rfc8613#appendix-B.1.2))
+  * Supports multiply derived security contexts ([Appendix B.2](https://tools.ietf.org/html/rfc8613#appendix-B.2))
 * remaining RFCs: TBD
 
 This list will probably grow with differences discovered by the libraries.
