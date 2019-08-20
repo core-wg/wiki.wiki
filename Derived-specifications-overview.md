@@ -4,4 +4,6 @@ This page enumerates known specifications that are built using and/or extend CoA
 
 * OCF: Describes device-to-device and device-to-cloud interactions and many predefined resource types. [Specifications overview](https://openconnectivity.org/developer/specifications)
 
+* [Thread](https://www.threadgroup.org/): CoAP is used as the base for the MeshCoP (Mesh Commissioning Protocol) in Thread according to [their whitepaper](https://www.threadgroup.org/Portals/0/documents/support/CommissioningWhitePaper_658_2.pdf). 
+
 * CoIoT: A set of extensions to CoAP for unsolicited multicast status updates and device identification used by [Shelly devices](https://shelly-api-docs.shelly.cloud/). [Specification](https://shelly-api-docs.shelly.cloud/images/CoIoT%20for%20Shelly%20devices%20(rev%201.0)%20.pdf)
