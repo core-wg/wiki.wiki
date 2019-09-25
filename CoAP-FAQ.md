@@ -50,6 +50,10 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   There is no specified mechanism that allows the server to claim that the IP-only version of its URIs
   are aliases of the named version,
   so the client can not obtain a license to elide the Uri-Host option in an application-independent way.
+  This is even true for OSCORE servers,
+  where [there are rules against the server relying on the Uri-Host](https://tools.ietf.org/html/rfc8613#section-4.1.3.2),
+  as intermediaries could rely on the Uri-Host to deliver the message,
+  or the server can need it to find its OSCORE context.
 
 * Q: Can I send incremental updates over observation?
 
