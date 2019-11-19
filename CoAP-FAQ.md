@@ -32,6 +32,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   encoded in a four-byte payload
   which is still usable by non-application-specific tools.
 
+  Discussion on this is also being had around [a constrained version of RFC7807](https://thomas-fossati.github.io/draft-coap-problem/draft-fossati-core-coap-problem.html).
+
 * Q: Can I send query parameters in binary form?
 
   A: There is currently not any option that are equivalent to `Uri-Query: time=256` and contains the number 256 in a binary form.
