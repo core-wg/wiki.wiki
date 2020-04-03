@@ -57,6 +57,12 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   as intermediaries could rely on the Uri-Host to deliver the message,
   or the server can need it to find its OSCORE context.
 
+* Q: When should I send Proxy-Uri, when Proxy-Scheme?
+
+  A: Use Proxy-Scheme whenever you can.
+
+  Proxy-Uri is useful for cross-proxying where URIs can occur that can not be expressed in CoAP otherwise, like `http://user@example.com/`, or `http://example.com/server;hello%3Bworld`. Those examples are rare in practice, even in the protocols that support them. You should expect that a proxy that does not do any cross-proxying might not even support the Proxy-Scheme option, and requires the use of Proxy-Scheme.
+
 * Q: Can I send incremental updates over observation?
 
   A: Not directly.
