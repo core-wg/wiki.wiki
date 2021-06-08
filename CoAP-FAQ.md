@@ -83,6 +83,26 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   As a server author, [the CoAP Lightweight Implementation Guidance draft](https://tools.ietf.org/html/draft-ietf-lwig-coap-06#section-5.1.1)
   provides useful pointers on responding from the right address.
 
+* Q: I'd like to run my lock-step protocol over CoAP (where one device sends a message, then the other sends a message, until some sequence is completed), and need a reliable way to not lose messages or get duplicate ones. How do I do that?
+
+* A: In a typical and idiomatic solution, there is an entry point URI to which the client POSTs the first message.
+
+  The server then sends the response in a 2.01 Created response as a payload, and indicates in Location-Path options where the next POST request should go. The client then POSTs the next message there, receives a new Location-Path.
+
+  A typical (easy-to-debug) pattern of URIs for a given "service" would be `/service/` as an entry point, with a random identifier (eg. 0f4ef9bc) used for the individual exchange, and a message counter. Thus, the first POST would go to /service/ containing the first message, the response would contain the second message and a Uri-Location of `/service/0f4ef9bc/3`. The third message would be sent to `/service/0f4ef9bc/3`, and the response would contain the fourth message and `/service/0f4ef9bc/5` et cetera. This is never a rule, though -- in any such protocol, any server can pick completely arbitrary paths, and while the protocol may place constraints on the maximum length of the path, the client may not place assumptions on the path or read anything into it.
+
+  The server can correlate and sort the messages by structuring the addresses used for them,
+  and the client can correlate and sort the messages by the request-response matching (through the token) as it knows to which of its own messages it is the successor.
+
+  The document [draft-ietf-ace-wg-coap-eap](https://datatracker.ietf.org/doc/draft-ietf-ace-wg-coap-eap/) provides an example of such an exchange.
+
+  As many constrained servers do not implement message deduplication, such a scheme (relying on POST which is not on by default idempotent) can be difficult.
+  These implementations can be accommodated for by specifying that the client may only send a request once to each received URI, and that duplicate messages are responded to with the latest sent message.
+  Thus, the server can forego message deduplication on the CoAP layer for these resources,
+  and the implementation would just need to check whether the message number encoded in the request URI is the expected next (in which case it's processed normally),
+  or whether it's the one befoer (in which case the request payload is discarded, and the exchange's last state is used to send the last response again).
+  (Even earlier messages can be discarded, and answered e.g. with a 4.04 Not Found).
+
 * Q: My CoAP server is running inside a firewalled network. How can I still reach it?
 
   <!-- eg. https://stackoverflow.com/questions/37244579/remote-resource-discovery-using-coap -->
