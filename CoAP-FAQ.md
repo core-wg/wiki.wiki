@@ -106,3 +106,25 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 * Q: My CoAP server is running inside a firewalled network. How can I still reach it?
 
   <!-- eg. https://stackoverflow.com/questions/37244579/remote-resource-discovery-using-coap -->
+
+* Q: When should my CoAP server send an unprotected Response to an OSCORE-protected Request?
+
+* A: In its Section 3, RFC 8613 defines whether responses are protected or not, **assuming that the OSCORE request actually underwent the OSCORE processing in the first place**. In that case:
+   - An error in the OSCORE processing results in an unprotected CoAP error response.
+   - A successful OSCORE processing will result in some success/error response reflecting a successful/unsuccessful processing at the application. In either case, the response is OSCORE protected, with outer code 2.04/2.05 depending on the request having POST or FETCH as outer code.
+
+But if the OSCORE request never enters the OSCORE processing, any processing at the server that produces a reply would in fact produce an unprotected CoAP response. This can be a success or error response, depending on the outcome of such processing.
+
+Examples of such processing are:
+
+- The first-stage processing of a combined EDHOC+OSCORE request as defined in draft-ietf-core-oscore-edhoc.
+
+   If the EDHOC processing of the rebuilt EDHOC message_3 fails, the request does not proceed to the OSCORE processing (there would not even be a Security Context to process it), and the server replies with an unprotected EDHOC Error Message. This reflects an error in the EDHOC processing (not in any OSCORE processing), and should convey an error code.
+
+- The recognition of a deterministic phantom request used as ticket request, as in draft-ietf-core-observe-multicast-notifications when using deterministic requests to achieve cacheability of OSCORE-protected responses as defined in draft-amsuess-core-cachable-oscore.
+
+   If the byte-by-byte matching against a stored deterministic phantom request is positive, the request does not proceed to the OSCORE processing. Instead, the server replies with an unprotected 5.03 informative response, to provide the proxy with accessible information for starting to listen to multicast notifications bound to the phantom request.
+
+Due to the above, a client that sends an OSCORE-protected request must be ready to correctly handle the following cases:
+- An unprotected success response (2.xx) is returned.
+- An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprocted).
