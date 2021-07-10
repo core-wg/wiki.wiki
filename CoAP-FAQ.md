@@ -10,6 +10,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
   In any case, it is up to the application to decide whether it trusts the origin server enough to follow the redirection, and whether the target server can provide suitable credentials for the operation.
 
+---
+
 * Q: Diagnostic payloads are human readable error messages. Isn't that wasting resources in constrained environments?
 
   A: They are large but not mandatory;
@@ -34,6 +36,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
   Discussion on this is also being had around [a constrained version of RFC7807](https://tools.ietf.org/html/draft-fossati-core-coap-problem-02).
 
+---
+
 * Q: Can I send query parameters in binary form?
 
   A: There is currently not any option that are equivalent to `Uri-Query: time=256` and contains the number 256 in a binary form.
@@ -41,6 +45,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
   For the common case of GET requests,
   using FETCH with a CBOR payload is a viable alternative.
+
+---
 
 * Q: Do I have to send a Uri-Host option?
 
@@ -57,11 +63,15 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   as intermediaries could rely on the Uri-Host to deliver the message,
   or the server can need it to find its OSCORE context.
 
+---
+
 * Q: When should I send Proxy-Uri, when Proxy-Scheme?
 
   A: Use Proxy-Scheme whenever you can.
 
   Proxy-Uri is useful for cross-proxying where URIs can occur that can not be expressed in CoAP otherwise, like `http://user@example.com/`, or `http://example.com/server;hello%3Bworld`. Those examples are rare in practice, even in the protocols that support them. You should expect that a proxy that does not do any cross-proxying might not even support the Proxy-Scheme option, and requires the use of Proxy-Scheme.
+
+---
 
 * Q: Can I send incremental updates over observation?
 
@@ -69,6 +79,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   One of the reasons for this is that a proxy may serve non-observe requests for the resource from cached observation entries.
 
   Mechanisms to achieve the goal (eg. by observing a change log of the resource) [are being discussed on the mailing list](https://mailarchive.ietf.org/arch/msg/core/0omb9m51sE_ae9guuKKR0bxNL7s).
+
+---
 
 * Q: My application does not process the responses, even though I see them arrive in a network sniffer. Why is that?
 
@@ -82,6 +94,8 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
   As a server author, [the CoAP Lightweight Implementation Guidance draft](https://tools.ietf.org/html/draft-ietf-lwig-coap-06#section-5.1.1)
   provides useful pointers on responding from the right address.
+
+---
 
 * Q: I'd like to run my lock-step protocol over CoAP (where one device sends a message, then the other sends a message, until some sequence is completed), and need a reliable way to not lose messages or get duplicate ones. How do I do that?
 
@@ -103,28 +117,33 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   or whether it's the one befoer (in which case the request payload is discarded, and the exchange's last state is used to send the last response again).
   (Even earlier messages can be discarded, and answered e.g. with a 4.04 Not Found).
 
+---
+
 * Q: My CoAP server is running inside a firewalled network. How can I still reach it?
 
   <!-- eg. https://stackoverflow.com/questions/37244579/remote-resource-discovery-using-coap -->
 
+---
+
 * Q: When should my CoAP server send an unprotected Response to an OSCORE-protected Request?
 
-* A: In its Section 3, RFC 8613 defines whether responses are protected or not, **assuming that the OSCORE request actually underwent the OSCORE processing in the first place**. In that case:
+* A: In its Section 8.3, RFC 8613 defines whether responses are protected or not, assuming that the OSCORE request actually underwent the OSCORE processing in the first place. In that case:
    - An error in the OSCORE processing results in an unprotected CoAP error response.
    - A successful OSCORE processing will result in some success/error response reflecting a successful/unsuccessful processing at the application. In either case, the response is OSCORE protected, with outer code 2.04/2.05 depending on the request having POST or FETCH as outer code.
 
-But if the OSCORE request never enters the OSCORE processing, any processing at the server that produces a reply would in fact produce an unprotected CoAP response. This can be a success or error response, depending on the outcome of such processing.
+   But if the OSCORE request never enters the OSCORE processing, any processing at the server that produces a reply would in fact produce an unprotected CoAP response. This can be a success or error response, depending on the outcome of such processing.
 
-Examples of such processing are:
+   Examples of such processing are:
 
-- The first-stage processing of a combined EDHOC+OSCORE request as defined in draft-ietf-core-oscore-edhoc.
+   - The first-stage processing of a combined EDHOC+OSCORE request as defined in [draft-ietf-core-oscore-edhoc](https://datatracker.ietf.org/doc/draft-ietf-core-oscore-edhoc/).
 
-   If the EDHOC processing of the rebuilt EDHOC message_3 fails, the request does not proceed to the OSCORE processing (there would not even be a Security Context to process it), and the server replies with an unprotected EDHOC Error Message. This reflects an error in the EDHOC processing (not in any OSCORE processing), and should convey an error code.
+      If the EDHOC processing of the rebuilt EDHOC message_3 fails, the request does not proceed to the OSCORE processing (there would not even be a Security Context to process it), and the server replies with an unprotected EDHOC Error Message. This reflects an error in the EDHOC processing (not in any OSCORE processing), and should convey an error code.
 
-- The recognition of a deterministic phantom request used as ticket request, as in draft-ietf-core-observe-multicast-notifications when using deterministic requests to achieve cacheability of OSCORE-protected responses as defined in draft-amsuess-core-cachable-oscore.
+   - The recognition of a deterministic phantom request used as ticket request, as in [draft-ietf-core-observe-multicast-notifications](https://datatracker.ietf.org/doc/draft-ietf-core-observe-multicast-notifications/) when using deterministic requests to achieve cacheability of OSCORE-protected responses as defined in [draft-amsuess-core-cachable-oscore](https://datatracker.ietf.org/doc/draft-amsuess-core-cachable-oscore/).
 
-   If the byte-by-byte matching against a stored deterministic phantom request is positive, the request does not proceed to the OSCORE processing. Instead, the server replies with an unprotected 5.03 informative response, to provide the proxy with accessible information for starting to listen to multicast notifications bound to the phantom request.
+      If the byte-by-byte matching against a stored deterministic phantom request is positive, the request does not proceed to the OSCORE processing. Instead, the server replies with an unprotected 5.03 informative response, to provide the proxy with accessible information for starting to listen to multicast notifications bound to the phantom request.
 
-Due to the above, a client that sends an OSCORE-protected request must be ready to correctly handle the following cases:
-- An unprotected success response (2.xx) is returned.
-- An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprocted).
+   Due to the above, a client that sends an OSCORE-protected request must be ready to correctly handle the following cases:
+
+     - An unprotected success response (2.xx) is returned.
+     - An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprocted).
