@@ -141,7 +141,7 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
    - The recognition of a deterministic phantom request used as ticket request, as in [draft-ietf-core-observe-multicast-notifications](https://datatracker.ietf.org/doc/draft-ietf-core-observe-multicast-notifications/) when using deterministic requests to achieve cacheability of OSCORE-protected responses as defined in [draft-amsuess-core-cachable-oscore](https://datatracker.ietf.org/doc/draft-amsuess-core-cachable-oscore/).
 
-      If the byte-by-byte matching against a stored deterministic phantom request is positive, the request does not proceed to the OSCORE processing. Instead, the server replies with an unprotected 5.03 informative response, to provide the proxy with accessible information for starting to listen to multicast notifications bound to the phantom request.
+      As a case in point, see the Appendix "Example with a Proxy and Deterministic Requests" in [https://datatracker.ietf.org/doc/draft-ietf-core-observe-multicast-notifications/](https://datatracker.ietf.org/doc/draft-ietf-core-observe-multicast-notifications/). If the byte-by-byte matching against a stored deterministic phantom request is positive, the request does not proceed to the OSCORE processing. Instead, the server replies with an unprotected 5.03 informative response, to provide the proxy with accessible information for starting to listen to multicast notifications bound to the phantom request.
 
    Due to the above, a client that sends an OSCORE-protected request must be ready to correctly handle the following cases:
 
