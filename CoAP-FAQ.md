@@ -147,3 +147,15 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
      - An unprotected success response (2.xx) is returned.
      - An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprotected).
+
+---
+
+* Q: I'm cross-proxying to an HTTP service that uses the HTTP Authorization header, eg. with Basic authentication (user/password) or a Bearer token. How would those be transported in CoAP? Why isn't there an option number for them?
+
+  <!-- https://stackoverflow.com/questions/58374333/how-to-send-token-in-coap-requests http://mailarchive.ietf.org/arch/msg/core/Wnr3G_2sTpErDP4XoQ0o0HPmk5c https://github.com/matrix-org/matrix-doc/pull/3079 -->
+
+  None of these is complete yet, and there should be [further discussion](https://mailarchive.ietf.org/arch/msg/core/C1lU_JEviSjxWRPWf51-K6Wf5ew).
+
+  A1: Don't use bearer tokens, use client certificates or CWTs instead and transport them in [EDHOC (WIP)](https://www.ietf.org/archive/id/draft-ietf-lake-edhoc-10.html) or [DTLS (WIP)](https://datatracker.ietf.org/doc/html/draft-tschofenig-tls-cwt-02).
+
+  A2: The credentials, no matter whether a bearer, a signed or an encrypted token, are not a property of the request, but should be set for the security context. Thus, they are established when the security context is established, or added to it later.
