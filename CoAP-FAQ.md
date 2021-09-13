@@ -99,7 +99,7 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
 * Q: I'd like to run my lock-step protocol over CoAP (where one device sends a message, then the other sends a message, until some sequence is completed), and need a reliable way to not lose messages or get duplicate ones. How do I do that?
 
-* A: In a typical and idiomatic solution, there is an entry point URI to which the client POSTs the first message.
+  A: In a typical and idiomatic solution, there is an entry point URI to which the client POSTs the first message.
 
   The server then sends the response in a 2.01 Created response as a payload, and indicates in Location-Path options where the next POST request should go. The client then POSTs the next message there, receives a new Location-Path.
 
@@ -127,7 +127,7 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
 
 * Q: When should my CoAP server send an unprotected Response to an OSCORE-protected Request?
 
-* A: In its Section 8.3, RFC 8613 defines whether responses are protected or not, assuming that the OSCORE request actually underwent the OSCORE processing in the first place. In that case:
+  A: In its Section 8.3, RFC 8613 defines whether responses are protected or not, assuming that the OSCORE request actually underwent the OSCORE processing in the first place. In that case:
    - An error in the OSCORE processing results in an unprotected CoAP error response.
    - A successful OSCORE processing will result in some success/error response reflecting a successful/unsuccessful processing at the application. In either case, the response is OSCORE protected, with outer code 2.04/2.05 depending on the request having POST or FETCH as outer code.
 
