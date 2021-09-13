@@ -114,7 +114,7 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
   These implementations can be accommodated for by specifying that the client may only send a request once to each received URI, and that duplicate messages are responded to with the latest sent message.
   Thus, the server can forego message deduplication on the CoAP layer for these resources,
   and the implementation would just need to check whether the message number encoded in the request URI is the expected next (in which case it's processed normally),
-  or whether it's the one befoer (in which case the request payload is discarded, and the exchange's last state is used to send the last response again).
+  or whether it's the one before (in which case the request payload is discarded, and the exchange's last state is used to send the last response again).
   (Even earlier messages can be discarded, and answered e.g. with a 4.04 Not Found).
 
 ---
@@ -146,4 +146,4 @@ Collection of questions that tend to come up around CoAP. Answers are provided b
    Due to the above, a client that sends an OSCORE-protected request must be ready to correctly handle the following cases:
 
      - An unprotected success response (2.xx) is returned.
-     - An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprocted).
+     - An unprotected error response (4.xx or 5.xx) is returned, although not due to an OSCORE-processing error. Here it would be useful that the server provides good information in the diagnostic payload (even though unprotected).
