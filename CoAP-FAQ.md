@@ -173,3 +173,9 @@ A: No. With reference to Section 6.4 of RFC 7252, a trailing slash character in 
 Q: The "CoAP Content-Formats" IANA registry has a column "Encoding". Shouldn't it be "Content coding"?
 
 A: Yes, since a CoAP Content-Format expresses the combination of a Media Type and a Content-Coding. See also the filed errata at https://www.rfc-editor.org/errata/eid4954
+
+# Q14
+
+Q: Should't Message IDs strictly ascend to help implementations of CoAP deduplication?
+
+A: This deviates from the original design choices, for which servers have to be ready to receive random Message IDs. See also the filed errata at https://www.rfc-editor.org/errata/eid5429  and the related mail thread at https://mailarchive.ietf.org/arch/msg/core/xNnPJKCQJnFDj64H13d_AljuB50/
