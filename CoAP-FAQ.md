@@ -167,3 +167,9 @@ A2: The credentials, no matter whether a bearer, a signed or an encrypted token,
 Q: When decomposing URIs into CoAP Options, should one simply omit a trailing slash character in the URI path?
 
 A: No. With reference to Section 6.4 of RFC 7252, a trailing slash character in the <path> component represents a separate, zero-character path segment (see [RFC3986] Section 3.3 ABNF) and therefore it is encoded using a Uri-Path Option of zero length. See also the filed errata at https://www.rfc-editor.org/errata/eid4895
+
+# Q13
+
+Q: The "CoAP Content-Formats" IANA registry has a column "Encoding". Shouldn't it be "Content coding"?
+
+A: Yes, since a CoAP Content-Format expresses the combination of a Media Type and a Content-Coding. See also the filed errata at https://www.rfc-editor.org/errata/eid4954
