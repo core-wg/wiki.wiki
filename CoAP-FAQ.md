@@ -161,3 +161,9 @@ None of these is complete yet, and there should be [further discussion](https://
 A1: Don't use bearer tokens, use client certificates or CWTs instead and transport them in [EDHOC (WIP)](https://www.ietf.org/archive/id/draft-ietf-lake-edhoc-10.html) or [DTLS (WIP)](https://datatracker.ietf.org/doc/html/draft-tschofenig-tls-cwt-02).
 
 A2: The credentials, no matter whether a bearer, a signed or an encrypted token, are not a property of the request, but should be set for the security context. Thus, they are established when the security context is established, or added to it later.
+
+# Q12
+
+Q: When decomposing URIs into CoAP Options, should one simply omit a trailing slash character in the URI path?
+
+A: No. With reference to Section 6.4 of RFC 7252, a trailing slash character in the <path> component represents a separate, zero-character path segment (see [RFC3986] Section 3.3 ABNF) and therefore it is encoded using a Uri-Path Option of zero length. See also the filed errata at https://www.rfc-editor.org/errata/eid4895
