@@ -1,0 +1,1 @@
+This page will collect pointers to URN namespaces that are used to identify interfaces (if=) and resource types (rt=)
