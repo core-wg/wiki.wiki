@@ -7,3 +7,8 @@ This page enumerates known specifications that are built using and/or extend CoA
 * [Thread](https://www.threadgroup.org/): CoAP is used as the base for the MeshCoP (Mesh Commissioning Protocol) in Thread according to [their whitepaper](https://www.threadgroup.org/Portals/0/documents/support/CommissioningWhitePaper_658_2.pdf). 
 
 * CoIoT: A set of extensions to CoAP for unsolicited multicast status updates and device identification used by [Shelly devices](https://shelly-api-docs.shelly.cloud/). [Specification](https://shelly-api-docs.shelly.cloud/images/CoIoT%20for%20Shelly%20devices%20(rev%201.0)%20.pdf)
+
+* [KNX IoT](https://www.knx.org/): A new medium for KNX, using IPv6
+  and CoAP.
+  Describes interactions between constrained devices (sensors and actuators).
+  [Specification](https://my.knx.org/en/shop/knx-specifications)
