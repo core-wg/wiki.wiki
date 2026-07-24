@@ -163,9 +163,7 @@ A: No. With reference to Section 6.4 of RFC 7252, a trailing slash character in 
 
 # Q13
 
-Q: The "CoAP Content-Formats" IANA registry has a column "Encoding". Shouldn't it be "Content coding"?
-
-A: Yes, since a CoAP Content-Format expresses the combination of a Media Type and a Content-Coding. See also the filed errata at https://www.rfc-editor.org/errata/eid4954
+(obsolete: The erratum of https://www.rfc-editor.org/errata/eid4954 has been applied to the registry)
 
 # Q14
 
