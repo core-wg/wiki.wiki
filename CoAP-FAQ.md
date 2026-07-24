@@ -34,7 +34,12 @@ A: There is currently not any option that are equivalent to `Uri-Query: time=256
 (Such an option could be established that becomes a pressing issue).
 
 For the common case of GET requests,
-using FETCH with a CBOR payload is a viable alternative.
+using FETCH (e.g. with a CBOR payload) is a viable alternative.
+
+Examples of using it like this are [DNS over CoAP (RFC9953)](https://www.rfc-editor.org/info/rfc9953/#name-request-format)
+(where a DNS request is sent in binary, whereas the equivalent HTTP standard sends the same data encoded into the query)
+and [CoMI](https://www.ietf.org/archive/id/draft-ietf-core-comi-21.html#section-3.1.3)
+(where a series of identifiers is sent as a CBOR sequence of numbers or arrays).
 
 # Q4
 
