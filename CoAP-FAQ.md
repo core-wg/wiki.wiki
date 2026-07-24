@@ -20,23 +20,11 @@ A: They are large but not mandatory;
 per RFC7252 they [SHOULD](https://tools.ietf.org/html/rfc7252#section-5.5.2) be empty if there is no further information than already indicated in the status code
 (ie. no `Code: 4.04, Payload: "Not Found"`)
 
-Where short application specific errors are necessary, applications can define a media type
-that maps numeric codes to messages;
-for example, the type `application/vnd.my-database-access+cbor`
-(registerable as a content format in the 10000-64999 range)
-can be described for the application
-to have `1` mean "Query complexity exceeded", `2` to mean "Query for nonexistant column" and so on.
-
-With the work-in-progress [CoRAL](https://tools.ietf.org/html/draft-hartke-t2trg-coral-09) format, 
-specifying a suitable content type is even easier,
-as it only needs an application-specific dictionary.
-In an `application/coral+cbor;dictionary="http://example.com/dbaccess/dict"` content type,
-an error message can contain a statement like
-"The cause of this error is described by the 'Query complexity exceeded' section of the application documentation"
-encoded in a four-byte payload
-which is still usable by non-application-specific tools.
-
-Discussion on this is also being had around [a constrained version of RFC7807](https://tools.ietf.org/html/draft-fossati-core-coap-problem-02).
+Particularly for actionable errors (i.e., those where the client can do more than just stop with an error),
+but also for more compact and more semantically valuable diagnostics,
+[RFC9290](https://www.rfc-editor.org/info/rfc9290/) specifies a CBOR based format
+similar to the HTTP equivalent [RFC9457](https://www.rfc-editor.org/info/rfc9457/).
+It caters both for standard problem details and for easy to register per-application details.
 
 # Q3
 
