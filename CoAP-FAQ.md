@@ -151,7 +151,7 @@ Q: I'm cross-proxying to an HTTP service that uses the HTTP Authorization header
 
 None of these is complete yet, and there should be [further discussion](https://mailarchive.ietf.org/arch/msg/core/C1lU_JEviSjxWRPWf51-K6Wf5ew).
 
-A1: Don't use bearer tokens, use client certificates or CWTs instead and transport them in [EDHOC (WIP)](https://www.ietf.org/archive/id/draft-ietf-lake-edhoc-10.html) or [DTLS (WIP)](https://datatracker.ietf.org/doc/html/draft-tschofenig-tls-cwt-02).
+A1: Don't use bearer tokens, use client certificates or CWTs instead and transport them in [EDHOC (RFC9528)](https://www.rfc-editor.org/info/rfc9528/) or [DTLS (WIP)](https://datatracker.ietf.org/doc/html/draft-tschofenig-tls-cwt-02).
 
 A2: The credentials, no matter whether a bearer, a signed or an encrypted token, are not a property of the request, but should be set for the security context. Thus, they are established when the security context is established, or added to it later.
 
